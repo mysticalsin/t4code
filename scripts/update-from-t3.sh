@@ -19,7 +19,7 @@ SKIP_BUILD=0
 for arg in "$@"; do
   case "$arg" in
     --no-commit) NO_COMMIT=1 ;;
-    --skip-build) SKIP_BUILD=1 ;;
+    --skip-build) SKIP_BUILD=1; NO_COMMIT=1 ;;
   esac
 done
 
