@@ -35,6 +35,7 @@ export type SettingsPath =
   | "/settings/source-control"
   | "/settings/worktrees"
   | "/settings/connections"
+  | "/settings/privacy"
   | "/settings/access"
   | "/settings/secrets"
   | "/settings/maintenance"
@@ -113,6 +114,7 @@ export const SETTINGS_SECTION_LABELS: Readonly<Record<SettingsPath, string>> = {
   "/settings/source-control": msg("Source control & issues"),
   "/settings/worktrees": msg("Worktrees"),
   "/settings/connections": msg("Environments"),
+  "/settings/privacy": msg("Privacy & ZDS"),
   "/settings/access": msg("Sharing & access"),
   "/settings/secrets": msg("Secrets"),
   "/settings/maintenance": msg("Maintenance"),
@@ -166,7 +168,7 @@ const ALL_SETTINGS_NAV_GROUPS: ReadonlyArray<SettingsNavGroup> = [
   },
   {
     heading: msg("Connections"),
-    paths: ["/settings/connections", "/settings/access", "/settings/secrets"],
+    paths: ["/settings/privacy", "/settings/connections", "/settings/access", "/settings/secrets"],
   },
   {
     heading: msg("More"),
@@ -1571,6 +1573,30 @@ export const SETTINGS_SEARCH_ITEMS = [
     to: "/settings/archived",
     searchTerms: [msg("restore reopen deleted history projects")],
   },
+  {
+    id: "privacy-perimeter",
+    title: msg("Zero Data Sending Privacy Pre-Router"),
+    to: "/settings/privacy",
+    searchTerms: [msg("zds privacy cloak gliner pii phi pci mcp cache proxy")],
+  },
+  {
+    id: "privacy-sandbox",
+    title: msg("Test Cloak Sandbox"),
+    to: "/settings/privacy",
+    searchTerms: [msg("sandbox test cloak uncloak synthetic gliner")],
+  },
+  {
+    id: "privacy-providers",
+    title: msg("Connect Any LLM (Universal Proxy)"),
+    to: "/settings/privacy",
+    searchTerms: [msg("openai anthropic gemini ollama openrouter groq deepseek vllm")],
+  },
+  {
+    id: "privacy-mcp",
+    title: msg("Native Privacy Router MCP Server"),
+    to: "/settings/privacy",
+    searchTerms: [msg("mcp streamable stdio jsonrpc claude codex cursor")],
+  },
 ] as const satisfies ReadonlyArray<SettingsSearchItem>;
 
 export type SettingsSearchItemId = (typeof SETTINGS_SEARCH_ITEMS)[number]["id"];
@@ -1594,6 +1620,7 @@ const SETTINGS_CATEGORY_SCOPES: Readonly<Record<SettingsPath, SettingsSearchScop
   "/settings/source-control": "environment-defaults",
   "/settings/worktrees": "project-defaults",
   "/settings/connections": "connections",
+  "/settings/privacy": null,
   "/settings/access": "connections",
   "/settings/secrets": null,
   "/settings/scheduled-tasks": null,

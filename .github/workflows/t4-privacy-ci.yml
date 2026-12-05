@@ -1,0 +1,32 @@
+name: T4 Code Privacy Layer & Upstream Compatibility CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # Daily compatibility check against latest upstream pingdotgg/t3code main
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+jobs:
+  verify-t4-overlay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify all T4 Zero Data Sending overlay files and hooks are intact
+        run: node scripts/apply-t4-overlay.mjs . --check
+      - name: Verify T4 scripts syntax
+        run: |
+          bash -n scripts/start-t4-stack.sh
+          bash -n scripts/update-from-t3.sh
+
+  upstream-upgrade-dry-run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Clone latest upstream pingdotgg/t3code and verify conflict-free T4 overlay apply
+        run: |
+          git clone --depth=1 https://github.com/pingdotgg/t3code.git /tmp/t3-upstream-check
+          node scripts/apply-t4-overlay.mjs /tmp/t3-upstream-check --source .
+          node scripts/apply-t4-overlay.mjs /tmp/t3-upstream-check --check

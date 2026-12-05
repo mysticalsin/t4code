@@ -4,6 +4,7 @@ import * as HostProcess from "@t3tools/shared/HostProcess";
 import * as Effect from "effect/Effect";
 
 import { expandHomeVariable } from "./pathExpansion.ts";
+import { applyPrivacyRouterEnvironment } from "./privacyRouterEnv.ts";
 
 export const mergeProviderInstanceEnvironment = Effect.fn(function* (
   environment: ProviderInstanceEnvironment | undefined,
@@ -12,7 +13,7 @@ export const mergeProviderInstanceEnvironment = Effect.fn(function* (
   // Commands the agent runs inherit this env; the AppImage mount's libraries would shadow the system's.
   const hostEnv = stripAppImageRuntimeEnv(baseEnv);
   if (!environment || environment.length === 0) {
-    return hostEnv;
+    return applyPrivacyRouterEnvironment(hostEnv, baseEnv);
   }
 
   const home = yield* HostProcess.HomeDirectory;
@@ -32,5 +33,5 @@ export const mergeProviderInstanceEnvironment = Effect.fn(function* (
     }
     next[name] = expandHomeVariable(name, variable.value, home);
   }
-  return next;
+  return applyPrivacyRouterEnvironment(next, baseEnv);
 });
